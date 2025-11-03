@@ -1,0 +1,191 @@
+﻿@model u23564556_HW033.Models.CombinedViewModel
+@{
+    ViewBag.Title = "Reports";
+}
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1 class="display-4">Bike Store Reports</h1>
+            <p class="lead">Analytics and insights for your business</p>
+        </div>
+    </div>
+
+    <!-- Report Filters -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Report Filters</h5>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("Reports", "Home", FormMethod.Get))
+                    {
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Date From</label>
+                                    <input type="date" class="form-control" name="startDate" value="@(ViewBag.StartDate?.ToString("yyyy-MM-dd") ?? "")">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Date To</label>
+                                    <input type="date" class="form-control" name="endDate" value="@(ViewBag.EndDate?.ToString("yyyy-MM-dd") ?? "")">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Store</label>
+                                    <select class="form-control" name="storeId">
+                                        <option value="">All Stores</option>
+                                        @foreach (var store in Model.Stores)
+                                        {
+                                            <option value="@store.store_id" selected="@(ViewBag.StoreId?.ToString() == store.store_id.ToString())">@store.store_name</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <button type="submit" class="btn btn-primary btn-block">Generate Report</button>
+                                    <a href="@Url.Action("Reports")" class="btn btn-secondary btn-block mt-1">Reset Filters</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Cards -->
+    <div class="row">
+        <!-- Sales Summary -->
+        <div class="col-md-4">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Total Sales</h5>
+                    <h2 class="card-text">R @(ViewBag.TotalSales ?? "0.00")</h2>
+                    <p class="card-text">All time revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Customers -->
+        <div class="col-md-4">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Total Customers</h5>
+                    <h2 class="card-text">@(Model.Customers?.Count() ?? 0)</h2>
+                    <p class="card-text">Registered customers</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Products -->
+        <div class="col-md-4">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title">Total Products</h5>
+                    <h2 class="card-text">@(Model.Products?.Count() ?? 0)</h2>
+                    <p class="card-text">Available products</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Reports -->
+    <div class="row mt-4">
+        <!-- Top Products -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Top Selling Products</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Brand</th>
+                                <th>Quantity</th>
+                                <th>Sales (R)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.TopProducts != null)
+                            {
+                                foreach (var product in ViewBag.TopProducts)
+                                {
+                                    <tr>
+                                        <td>@product.ProductName</td>
+                                        <td>@product.BrandName</td>
+                                        <td>@product.TotalQuantity</td>
+                                        <td>@product.TotalSales.ToString("F2")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center">No data available</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Staff Performance -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Staff Performance</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Staff Member</th>
+                                <th>Store</th>
+                                <th>Orders</th>
+                                <th>Sales (R)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.StaffPerformance != null)
+                            {
+                                foreach (var staff in ViewBag.StaffPerformance)
+                                {
+                                    <tr>
+                                        <td>@staff.StaffName</td>
+                                        <td>@staff.StoreName</td>
+                                        <td>@staff.TotalOrders</td>
+                                        <td>@staff.TotalSales.ToString("F2")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center">No data available</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function generateReports() {
+            alert('Report generation would refresh the page with filtered data');
+        }
+    </script>
+}

@@ -1,0 +1,228 @@
+﻿@model IEnumerable<u23564556_HW033.Models.products>
+
+@{
+    ViewBag.Title = "Products";
+}
+
+
+<style>
+    /* Fresh Table Styling */
+    .table {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+    }
+
+        .table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+            .table thead th {
+                border: none;
+                padding: 15px 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+            }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+            .table tbody tr:hover {
+                background-color: #f8f9fa;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                border-left: 3px solid #667eea;
+            }
+
+        .table tbody td {
+            padding: 12px;
+            border-color: #e9ecef;
+            vertical-align: middle;
+        }
+
+        /* Action Links Styling */
+        .table .btn-group .btn {
+            border-radius: 20px;
+            margin: 2px;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            transition: all 0.3s ease;
+        }
+
+        .table a[href*="Edit"] {
+            background-color: #ffc107;
+            border-color: #ffc107;
+            color: #212529;
+        }
+
+            .table a[href*="Edit"]:hover {
+                background-color: #e0a800;
+                transform: scale(1.05);
+            }
+
+        .table a[href*="Details"] {
+            background-color: #17a2b8;
+            border-color: #17a2b8;
+            color: white;
+        }
+
+            .table a[href*="Details"]:hover {
+                background-color: #138496;
+                transform: scale(1.05);
+            }
+
+        .table a[href*="Delete"] {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+
+            .table a[href*="Delete"]:hover {
+                background-color: #c82333;
+                transform: scale(1.05);
+            }
+
+    /* Header Styling */
+    h2 {
+        color: #343a40;
+        font-weight: 700;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid #667eea;
+        display: inline-block;
+    }
+
+    /* Create New Button */
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 25px;
+        padding: 10px 25px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+    /* Status Badges */
+    .badge-active {
+        background-color: #28a745;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+    }
+
+    .badge-inactive {
+        background-color: #6c757d;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .table {
+            font-size: 0.9rem;
+        }
+
+            .table thead {
+                display: none;
+            }
+
+            .table tbody tr {
+                display: block;
+                margin-bottom: 15px;
+                border: 1px solid #e9ecef;
+                border-radius: 8px;
+                padding: 10px;
+            }
+
+            .table tbody td {
+                display: block;
+                text-align: right;
+                border: none;
+                position: relative;
+                padding-left: 50%;
+            }
+
+                .table tbody td:before {
+                    content: attr(data-label);
+                    position: absolute;
+                    left: 12px;
+                    width: 45%;
+                    text-align: left;
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    color: #667eea;
+                }
+    }
+</style>
+
+
+
+<h2>Product things dinge</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.product_name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.model_year)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.list_price)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.brands.brand_name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.categories.category_name)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.product_name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.model_year)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.list_price)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.brands.brand_name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.categories.category_name)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.product_id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.product_id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.product_id })
+        </td>
+    </tr>
+}
+
+</table>
